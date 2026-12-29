@@ -1,0 +1,37 @@
+{
+  "name": "a-moments-rest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/extract.mjs && astro build && node scripts/finish.mjs",
+    "preview": "astro preview",
+    "dev": "node scripts/extract.mjs --preview && astro dev",
+    "check": "node tests/verify-content.mjs && node tests/verify-links.mjs && node tests/verify-feed.mjs",
+    "verify": "node tests/verify.mjs",
+    "new": "node scripts/new.mjs",
+    "quick": "astro build && node scripts/finish.mjs",
+    "start": "node scripts/server.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@tailwindcss/vite": "^4.3.5",
+    "aplayer": "1.10.1",
+    "astro": "7.5.3",
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0",
+    "katex": "^0.19.4",
+    "lucide-astro": "^0.556.0",
+    "mafs": "^0.21.0",
+    "markdown-it": "^15.2.2",
+    "markdown-it-footnote": "^4.2.0",
+    "mermaid": "^11.17.2",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "0.35.6",
+    "shiki": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "yaml": "2.9.1"
+  },
+  "packageManager": "pnpm@12.5.1"
+}

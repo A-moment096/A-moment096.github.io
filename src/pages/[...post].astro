@@ -1,0 +1,102 @@
+---
+import {Image} from 'astro:assets';
+import avatar from '../../static/avatar.jpg';
+import {readFileSync} from 'node:fs';
+import Contact from '../Contact.astro';
+import Shell from '../Shell.astro';
+import Lightbox from '../Lightbox.astro';
+import {ListTree} from 'lucide-astro';
+import Archive from '../Archive.astro';
+import Gallery from '../Gallery.astro';
+import Comments from '../Comments.astro';
+import {posts,articles,renderedDir,seriesFor,playlist,terms,specialSongs} from '../series';
+import {Music2,ArrowLeft,ArrowRight,ExternalLink,FolderOpen,Headphones,Search} from 'lucide-astro';
+import friends from '../../data/friends.json';
+
+import 'katex/dist/katex.min.css';
+export async function getStaticPaths(){
+ const all=await posts();
+ const paths=all.map(p=>({params:{post:p.id},props:{lang:p.lang,view:'Post'}}));
+ for(const lang of ['zh','en']){
+   const routes={series:'Series',archives:'Archive',music:'Music',about:'About',gallery:'Gallery',
+    'page/attachments':'Attachments','page/friends':'Friends','page/links':'Links','page/thoughts':'Thoughts','page/search':'Search',
+    'page/about':'About','page/archives':'Archive',posts:'Archive',categories:'Categories',tags:'Tags'};
+   for(const [slug,view] of Object.entries(routes))paths.push({params:{post:lang+'/'+slug},props:{lang,view}});
+   const list=all.filter(p=>p.lang===lang);
+   for(const term of terms(list))paths.push({params:{post:term.path.slice(1,-1)},props:{lang,view:'Topic'}});
+   for(const folder of ['page','posts/page']){
+    for(let n=1;n<=Math.ceil(list.length/20);n++)paths.push({params:{post:lang+'/'+folder+'/'+n},props:{lang,view:'Archive'}});
+   }
+ }
+ paths.push({params:{post:'zh'},props:{lang:'zh',view:'Home'}});
+ return paths;
+}
+const {lang,view}=Astro.props;
+if(view==='Home')return Astro.redirect('/');
+const en=lang==='en', base='/'+lang+'/',home=en?'/en/':'/';
+const all=await posts(),list=all.filter(p=>p.lang===lang),p=list.find(p=>p.id===Astro.params.post);
+const titles={Series:'文章系列',Archive:'文章归档',Gallery:'画廊',Music:'随文听',About:'关于我',Attachments:'附件',Friends:'友链',Links:'链接',Thoughts:'动态',Search:'全文搜索',Categories:'文章分类',Tags:'标签'};
+const topics=terms(list);
+const here='/'+Astro.params.post+'/';
+const topic=topics.find(t=>t.path===here);
+const archive=['Archive','Categories','Tags','Topic'].includes(view);
+
+const title=p?.title||topic?.title||(en?view:titles[view]);
+const alt=/\/page\/\d+\/$/.test(here)?(en?'/zh/archives/':'/en/archives/'):here.replace(base,en?'/zh/':'/en/');
+const alternate=p?all.find(q=>q.path===alt)?.path:topic?(terms(all.filter(q=>q.lang!==lang)).some(t=>t.path===alt)?alt:alt.split('/').slice(0,3).join('/')+'/'):alt;
+const tracks=playlist(all);
+const groups=seriesFor(list,en);
+const memberships=p?groups.filter(g=>g.items.includes(p)):[];
+const group=memberships.find(g=>g.title===(Array.isArray(p?.series)?p.series[0]:p?.series))||memberships[0];
+const siblings=group?.items??[], pos=siblings.indexOf(p);
+const entry=p?.article||articles()[view==='About'?base+'page/about/':here];
+const html=entry?readFileSync(renderedDir+'/html'+entry.url+'index.html','utf8'):'';
+const pageCover=!p&&view!=='About'?entry?.image:undefined;
+const pageArt=pageCover?.startsWith('/images/')?'/art/large/'+pageCover.slice(8)+'.webp':pageCover;
+const song=specialSongs.find(s=>s.path===here);
+const related=(p?.article.related||[]).map(path=>list.find(q=>q.path===path)).filter(Boolean);
+---
+<Shell {title} {lang} section={archive?'Archive':view} {alternate} originalTitle={entry?.title}>
+{view==='Gallery'?<Gallery {list} {en}/>:<div class="page">
+<a class="back" href={topic?base+'archives/':home}><ArrowLeft size={16}/>{topic?(en?'Archive':'归档'):(en?'Home':'首页')}</a>
+{p&&<div class="reading">
+<article>
+<div class="meta">{p.date}　/　{p.categories.join(' · ')}　/　{p.article.minutes} min</div>
+<h1>{p.draft&&(en?"[Draft] ":"【草稿】")}{title}</h1><p class="sub">{p.description}</p>
+{p.songs.map(s=><button class="listen" data-track={s.key}><Music2 size={17}/> {s.title} <Headphones size={16}/></button>)}
+{p.image&&<img src={p.article.cover?.src||p.image} srcset={p.article.cover?.srcset}
+ sizes={p.article.cover?'(max-width: 950px) 92vw, (max-width: 1278px) calc(86vw - 265px), 834px':undefined}
+ width={p.article.cover?.width} height={p.article.cover?.height} decoding="async" fetchpriority="high" alt="" class="cover" style={{objectPosition:p.position,height:p.coverHeight}}/>}
+<div class="body" set:html={html}/>
+{p.article.links?.map(l=><a class="resource" href={l.website} target="_blank" rel="noopener">{l.title} ↗ <small>{l.description}</small></a>)}
+{p.article.updated>p.date&&<p class="revision">{en?'Last updated':'最后更新'}　<time>{p.article.updated}</time></p>}
+<div class="chips">{p.article.terms.map(t=><a href={t.path}>{t.title}</a>)}</div>
+<div class="neighbors">{siblings[pos-1]&&<a href={siblings[pos-1].path}>← {siblings[pos-1].title}</a>}{siblings[pos+1]&&<a href={siblings[pos+1].path}>{siblings[pos+1].title} →</a>}</div>
+</article>
+{(group||p.article.toc.includes('<li>'))&&<button id="outline-toggle" aria-label={en?'Contents':'目录'} aria-controls="outline" aria-expanded="false"><ListTree size={18}/>{en?'Contents':'目录'}<span></span></button>}
+<aside id="outline">
+{memberships.map(g=><details open={!p.article.toc.includes('<li>')}><summary>{g.title}</summary>{g.items.map(q=><a href={q.path} class:list={{active:p===q}}>{q.title}</a>)}</details>)}
+{p.article.toc.includes('<li>')&&<details open><summary>{en?'Contents':'本文目录'}</summary><div set:html={p.article.toc}/></details>}
+</aside><Lightbox {en}/></div>}
+{!p&&<h1>{archive?(en?'Archive':'文章归档'):title}</h1>}
+{archive&&<Archive {list} {topics} {topic} {en} {base} {view}/>}
+{view==='Series'&&<div class="series">{groups.map(({title,items:series})=><section><img style={{objectPosition:series[0].thumbPosition}} src={series[0].art} alt=""/><h2>{title}</h2>{series.map(q=><a href={q.path}>{q.title}<ArrowRight size={16}/></a>)}</section>)}</div>}
+{view==='Music'&&<>
+<div class="summary"><span>{tracks.length} {en?'selections · newest first':'条选曲 · 按最近收录排序'}</span><button class="pill" data-queue><FolderOpen size={18}/> {en?'Open player':'打开播放列表'}</button></div>
+<div class="songs">{tracks.map((s,i)=>{const ref=s.refs.find(r=>r.path.startsWith(base))||s.refs[0];return <div><button data-track={s.key}><em>{String(i+1).padStart(2,'0')}</em><img src={s.art} alt=""/><span><strong>{s.title}</strong><small>{s.artist||s.date}</small></span></button>
+<a href={ref.path}>{ref.title}</a><time>{s.date}</time>
+<a href={s.url} target="_blank" rel="noopener" title={en?"Open on music platform":"原平台"}><ExternalLink size={17}/></a></div>})}</div></>}
+{view==='Search'&&<section class="find"><label class="tool-row"><Search/><input type="search" id="fullquery" placeholder={en?'Search articles…':'输入关键词搜索文章正文…'}/></label><p role="status"></p><div id="results"></div></section>}
+{view==='Thoughts'&&<section class="thoughts"><iframe title="Artitalk" src="/thoughts.html" sandbox="allow-scripts allow-popups allow-forms" loading="lazy"></iframe><a href={'https://blog.a-moment.top'+here} target="_blank" rel="noopener">{en?'Original page':'查看旧站动态'} ↗</a></section>}
+{pageCover&&<button class="page-cover" data-full={pageCover} aria-label={en?'View cover':'查看头图'}><img class="cover" src={pageArt} alt=""/></button>}
+{song&&<button class="listen" data-track={song.songs[0].key}><Music2 size={17}/>{song.songs[0].title}</button>}
+{view==='About'&&<div class="about"><Image src={avatar} width={94} height={94} alt="" densities={[1,2]}/><Contact {en}/></div>}
+{!p&&entry&&<><div class="body" set:html={html}/><Lightbox {en}/></>}
+{view==='Friends'&&<div class="friends">{friends.map(f=><a href={f.website} target="_blank" rel="noopener">
+<span>{f.title.slice(0,1)}{f.image&&<img loading="lazy" referrerpolicy="no-referrer" src={f.image} alt=""/>}</span><div><b>{f.title} ↗</b><p>{f.description}</p>{f.notes}</div></a>)}</div>}
+{view==='About'&&<h2 id="friends"><a href={base+'page/friends/'}>{en?'Friends':'朋友们'} →</a></h2>}
+{p&&<small class="license">© AMoment · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 ↗</a></small>}
+{related.length>0&&<section><h2>{en?'Related posts':'相关文章'}</h2><div class="related">{related.map(q=><a href={q.path}><img style={{objectPosition:q.thumbPosition}} src={q.art} alt="" loading="lazy"/>{q.title}</a>)}</div></section>}
+{!p?.draft&&<Comments {entry} {en}/>}
+</div>}
+</Shell>

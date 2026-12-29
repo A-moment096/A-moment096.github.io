@@ -1,0 +1,88 @@
+---
+import {Image} from 'astro:assets';
+import avatar from '../static/avatar.jpg';
+import {ClientRouter} from 'astro:transitions';
+import {Search,Sun,Moon,Languages,Menu,X,ArrowUp} from 'lucide-astro';
+import {posts,playlist} from './series';
+import Contact from './Contact.astro';
+import Player from './Player.astro';
+import './islands.css';
+import './style.css';import './pages.css';
+import './journal.css';
+
+import './reading.css';
+const {title,lang='zh',alternate,section='',originalTitle}=Astro.props;
+const all=await posts(), en=lang==='en', base=en?'/en/':'/zh/';
+const home=en?base:'/';
+const links=[[home,'首页','Home'],[base+'series/','系列','Series'],[base+'archives/','归档','Archive'],[base+'gallery/','画廊','Gallery'],[base+'music/','音乐','Music'],[base+'page/thoughts/','动态','Thoughts'],[base+'page/attachments/','附件','Attachments'],[base+'page/links/','链接','Links'],[base+'page/friends/','友链','Friends'],[base+'about/','关于','About']];
+const tracks=playlist(all);
+const post=all.find(p=>p.path===Astro.url.pathname);
+const pageTitle=originalTitle||(title==='Home'?'A Moment’s Rest':title+' · A Moment’s Rest');
+const site='https://blog.a-moment.top';
+const canonical=new URL(Astro.url.pathname,site).href;
+const description=post?.description||pageTitle;
+const imageURL=new URL(post?.image||'/avatar.jpg',site).href;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{pageTitle}</title>
+<link rel="canonical" href={canonical}/>
+<meta name="description" content={description}/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={description}/>
+<meta property="og:site_name" content="A Moment’s Rest"/>
+<meta property="og:type" content={post?'article':'website'}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:image" content={imageURL}/>
+<meta name="twitter:card" content={post?.image?'summary_large_image':'summary'}/>
+<meta name="twitter:title" content={pageTitle}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={imageURL}/>
+{post&&<meta property="article:published_time" content={new Date(post.time).toISOString()}/>}
+{post&&<meta property="article:modified_time" content={post.article.updated}/>}
+{post?.categories.map(c=><meta property="article:section" content={c}/>)}
+{post?.tags.map(t=><meta property="article:tag" content={t}/>)}
+<link rel="alternate" type="application/rss+xml" title="A Moment’s Rest" href={base+'feed.xml'}/>
+<link rel="icon" href="/coffee.png"/>
+
+<script is:inline>document.documentElement.dataset.scheme=localStorage.getItem('scheme')||'light'</script>
+<ClientRouter />
+</head>
+<body>
+<div id="navigation-progress" aria-hidden="true" transition:persist="navigation-progress"></div>
+<div class="landscape" aria-hidden="true"><svg viewBox="0 0 560 820" fill="none" preserveAspectRatio="none">
+{Array.from({length:23},(_,i)=><path transform={`translate(${i*13-132} ${i*5})`} d="M5 -50 C230 15 15 130 145 205 S260 365 136 444 S255 610 -30 755"/>)}
+</svg></div>
+<header class="top wrap">
+ <a class="brand" href={home}><Image src={avatar} alt="" width={42} height={42} densities={[1,2]} loading="eager" />AMoment</a>
+ <nav id="links">{links.map(([href,cn,us])=><a href={href} class:list={{active:section===us}}>{en?us:cn}</a>)}
+ </nav>
+ <div class="tools">
+ <button data-open="search" aria-label={en?'Full-text search':'全文搜索'} title={en?'Full-text search (Ctrl K)':'全文搜索 (Ctrl K)'} aria-haspopup="dialog" aria-controls="search"><Search/></button>
+ <a href={alternate||(en?'/':'/en/')} aria-label="切换语言" title="切换语言"><Languages/></a>
+ <button id="theme" aria-label="切换明暗"><Moon/><Sun/></button>
+ <button id="menu" aria-label="导航" aria-controls="links" aria-expanded="false"><Menu/></button>
+ </div>
+</header>
+<main class="wrap"><slot/></main>
+<footer class="wrap"><span>© 2024 – {new Date().getFullYear()} AMoment</span>{!['Home','About'].includes(section)&&<Contact {en}/>}</footer>
+<div class="wrap icp"><a href="https://icp.gov.moe/?keyword=20257072">萌ICP备20257072号</a>　<a href="https://beian.miit.gov.cn/">湘ICP备2026034010号-1</a></div>
+<button hidden id="backtop" aria-label="回到顶部"><ArrowUp size={19}/></button>
+<dialog id="search">
+ <div class="tool-row"><Search/><input id="keyword" placeholder={en?'Search all articles…':'搜索标题、标签和正文…'} autofocus/><button data-close aria-label="关闭"><X/></button></div>
+ <section>{all.filter(p=>p.lang===lang).map(p=><a href={p.path} data-text={[p.title,p.description,...p.tags,...p.categories].join(' ').toLowerCase()}><span>{p.title}</span><small>{p.date}</small></a>)}
+ <p hidden id="empty">没有匹配的文章</p></section>
+ <a class="search-full" href={base+'page/search/'}>{en?'View all results':'查看完整搜索结果'} →</a>
+</dialog>
+<Player tracks={tracks} {lang}/>
+<script>
+ import './progress';
+ import './site';
+ import './journal';
+ import './audio';
+</script>
+</body></html>
+
+

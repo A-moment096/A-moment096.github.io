@@ -15,9 +15,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: _astro
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
@@ -33,13 +30,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Check content, links and feeds
-        run: |
-          node verify-content.mjs
-          node verify-links.mjs
-          node verify-feed.mjs
+        run: pnpm run check
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _astro/dist
+          path: dist
 
   deploy:
     needs: build

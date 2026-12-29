@@ -1,20 +1,15 @@
-# Hugo build artifacts
-resources
-.hugo_build.lock
-
-# Built site (will be deployed to separate public repo)
-public
-
-# IDE and OS files
+# Local and generated files
+node_modules/
+dist/
+.astro/
+.audit/
+.generated/
+.preview/
+library/
+.env
+.env.local
+.vscode/
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
-
-# Local environment files
-.env
-.env.local
-.vscode
-
-# Generated React files
-static/react/
