@@ -1,0 +1,56 @@
+---
+import {categories} from './series';
+import {ChevronDown,Tags,RotateCcw} from 'lucide-astro';
+const {list,topics,topic,en,base,view}=Astro.props;
+const years=[...new Set(list.map(p=>p.date.slice(0,4)))];
+const byType=k=>topics.filter(t=>t.path.includes('/'+k+'/'));
+const active=topic?.path;
+const matches=p=>!active||p.article.terms.some(t=>t.path===active);
+---
+<div id="archive" data-base={base+'archives/'}>
+ <section class="facets">
+  <div class="category-row" role="group" aria-label={en?'Categories':'分类'}>
+   <span>{en?'Category':'分类'}</span>
+   <button data-category-id="" aria-pressed={!active?.includes('/categories/')}>{en?'All':'全部'}</button>
+   {byType('categories').map(t=><button data-category-id={t.path} aria-pressed={active===t.path}>{en?t.title:categories[t.title]||t.title}</button>)}
+  </div>
+  <div id="chosen-tags"></div>
+  <details open={view==='Tags'}>
+   <summary><Tags size={16}/>{en?'Tags':'标签'} <span>{en?'Match all selected':'同时满足所选标签'}</span><ChevronDown size={16}/></summary>
+   <p class="tag-hint">{en?'Dimmed tags have no matching posts.':'灰色标签与已选条件没有共同文章。'}</p>
+   <div class="tag-options">{byType('tags').map(t=><button data-tag-id={t.path} aria-pressed={active===t.path}>{t.title}<small>{t.entries.length}</small></button>)}</div>
+  </details>
+ </section>
+ <div class="archive-status"><span role="status"></span><button hidden data-clear><RotateCcw size={14}/>{en?'Clear filters':'清除筛选'}</button></div>
+ <div class="archive">{years.map(y=>{
+  const rows=list.filter(p=>p.date.startsWith(y));
+  return <section id={y} hidden={!rows.some(matches)}><h2>{y}</h2>{rows.map(p=><a href={p.path} hidden={!matches(p)} data-terms={JSON.stringify(p.article.terms.map(t=>t.path))}><time datetime={p.date}>{p.date.slice(5)}</time>{p.title}</a>)}</section>
+ })}</div>
+</div>
+<style>
+.facets{margin-top:28px;border-block:1px solid var(--rule);padding:18px 0 12px}
+.category-row,.tag-options,#chosen-tags,.archive-status,summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.category-row>span{font-weight:600;margin-right:14px}
+.facets button,#chosen-tags :global(button){padding:5px 14px;border-radius:20px;font-size:14px;color:var(--dim)}
+.facets button:hover,.facets button[aria-pressed=true],#chosen-tags :global(button){background:var(--tint);color:var(--green)}
+.category-row button{border:1px solid transparent}
+.category-row button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+details{margin-top:14px;padding:12px 0 0}
+summary{margin:0;list-style:none;min-height:32px}
+summary::-webkit-details-marker{display:none}
+summary span{margin-left:10px;color:var(--dim);font-size:13px;font-weight:400}
+summary :global(svg:last-child){margin-left:auto}
+details[open] summary :global(svg:last-child){transform:rotate(180deg)}
+.tag-options{margin:12px 0 4px;max-height:32dvh;overflow:auto}
+.tag-options button{border:1px solid var(--rule);padding:4px 11px}
+.tag-options button[aria-pressed=true]{border-color:var(--green)}
+.tag-hint{margin:8px 0;color:var(--dim);font-size:13px}
+.facets button:disabled{cursor:not-allowed;opacity:.54;background:transparent;color:var(--dim);border:1px dashed var(--dim)}
+.tag-options button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.tag-options small{color:inherit;font-size:12px}
+#chosen-tags:not(:empty){margin:10px 0 4px}
+
+.archive-status{justify-content:space-between;margin:18px 0;color:var(--dim);font-size:14px}
+.archive-status button{color:var(--green)}
+@media(max-width:600px){.category-row{gap:4px}.category-row>span{margin-right:4px}.category-row button{padding:5px 8px}}
+</style>

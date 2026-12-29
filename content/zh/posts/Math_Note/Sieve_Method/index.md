@@ -11,8 +11,7 @@ title: "怎么找到第 n 个素数？"
 description: 一道从 Project Euler 而来的题目
 date: 2026-09-18T23:32:57+08:00
 image: /images/ヨヒラ.jpg
-imagePosition: bottom  # 可选值: top, bottom, left, right, center, top-left, top-right, bottom-left, bottom-right
-imageObjectPosition: "center 30%"  # 自定义 object-position 值，会覆盖 imagePosition 设置
+imageObjectPosition: "center 30%"
 math: true
 license: 
 hidden: false
@@ -24,6 +23,8 @@ comments: true
 *头图选自 [白い雪](https://www.pixiv.net/en/users/96825901)老师所绘的 [ヨヒラ](https://www.pixiv.net/en/artworks/128484858)，其实是拿不拿的“曲绘”。太好了，快把 **ヨヒラ** 这首歌端上来吧！*
 
 {{<music auto="https://music.163.com/#/song?id=1817414180" loop="none">}}
+
+---
 
 ## 欧拉计划
 

@@ -22,6 +22,8 @@ mermaid: true
 
 {{< music auto="https://music.163.com/#/song?id=2121980419" loop="none">}}
 
+---
+
 ## Starting from the Browser
 
 This time we turn our attention to JavaScript and TypeScript, since the basic spinodal decomposition simulation has already been discussed quite a lot in the previous two posts. And to talk about JavaScript and TypeScript, we cannot avoid mentioning the internet gateway we are all already familiar with: the browser.

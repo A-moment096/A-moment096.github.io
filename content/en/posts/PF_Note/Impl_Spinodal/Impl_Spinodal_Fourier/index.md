@@ -23,6 +23,8 @@ math: true
 
 {{< music auto="https://music.163.com/#/song?id=3345663715" loop="none">}}
 
+---
+
 ## Fourier Full Course!
 
 I believe that when you see the three characters **Fourier** (**Joseph Fourier**, also translated as **傅立叶**, formerly **福里叶**), you might already have your battle face on... As the final part of standard advanced mathematics education and one of the proudest achievements of classical analysis, the name of this great French mathematician and physicist appears in many places. Concepts and techniques such as Fourier series and Fourier transforms have profoundly influenced various fields of science and technology today and are also excellent material for many popular science articles and videos. His heat conduction equation model has also solved many heat-transfer-related problems in engineering. Even though there are already many excellent introductions to concepts like Fourier series, we'll still briefly introduce the basic overview of the "Fourier Full Course" here. If you are interested in this topic, I've collected some good articles and videos that introduce these concepts at different levels and depths[^1][^2][^3].

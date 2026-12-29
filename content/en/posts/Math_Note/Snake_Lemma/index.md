@@ -19,6 +19,8 @@ draft: false
 
 {{< music auto="https://music.163.com/#/song?id=1921984877" loop="none">}}
 
+---
+
 ## Foreword
 
 My zodiac year is here~! As an algebra enthusiast (self-proclaimed, really just a terminology tourist), I've recently seen a lot of videos on Bilibili about how to prove the Snake Lemma, like [this one](https://www.bilibili.com/video/BV1FZFNezE6D). I ran into this lemma back when I was trying to teach myself algebra, but by the time I got to that part I was already about to pass out (probably right after seeing this part I dropped the book, *Algebra: Chapter 0*), so it's almost like I never learned it. Having seen so many videos about the Snake Lemma recently, of course I want to learn it properly, and here I'll make a record of it. In this article you will encounter:

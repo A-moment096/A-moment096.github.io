@@ -1,0 +1,26 @@
+---
+import {ArrowUpRight,Music2,Expand,Layers} from 'lucide-astro';
+import Lightbox from './Lightbox.astro';
+import {categories,coversFor,coverSource} from './series';
+const {list,en}=Astro.props;
+const covers=coversFor(list);
+---
+<section class="gallery">
+<div class="gallery-title"><div>
+<div class="eyebrow"><i></i>COVER COLLECTION</div>
+<h1>{en?'Gallery':'画廊'}</h1>
+</div>
+<div class="filters">{['',...Object.keys(categories)].map((c,i)=><button class:list={{on:!i}} aria-pressed={!i} data-filter={c}>{i?(en?c:categories[c]):en?'All':'全部'}</button>)}</div></div>
+<div class="gallery-count"><span aria-live="polite" id="total">{covers.length}</span> {en?'covers':'幅头图'} <i></i></div>
+<div class="gallery-grid">
+{covers.map((items,i)=>{
+ const p=items[0];return <figure data-genres={JSON.stringify([...new Set(items.flatMap(q=>q.categories))])}>
+ <button class="picture" aria-label={p.title} data-full={p.image} data-large={coverSource(p)}><img alt={p.title} src={p.art} loading={i<6?'eager':'lazy'} style={{objectPosition:p.thumbPosition}}/>
+ <span class="zoom"><Expand size={17}/></span>
+ {items.length>1&&<span class="layers"><Layers size={14}/>{items.length}</span>}</button>
+ <figcaption><a href={p.path}>{p.title}</a>{p.songs.length>0&&<button data-track={p.songs[0].key} title={p.songs[0].title} aria-label={p.songs[0].title}><Music2 size={17}/></button>}</figcaption>
+ <template>{items.map(q=><a href={q.path}>{q.title}<ArrowUpRight size={15}/></a>)}</template>
+ </figure>})}
+</div>
+<Lightbox {en}/>
+</section>

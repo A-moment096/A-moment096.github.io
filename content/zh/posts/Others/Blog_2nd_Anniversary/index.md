@@ -12,7 +12,7 @@ title: 博客两岁啦！
 description: 有个人更新博客了两年，这是他发生的变化
 date: 2026-09-22T15:41:11+08:00
 image: /images/晨光.png
-imagePosition: top
+imageObjectPosition: "center 0%"
 math: true
 comments: true
 ---
@@ -22,6 +22,8 @@ comments: true
 *头图 [晨光](https://www.pixiv.net/artworks/149881787) 取自 [EQ真香](https://www.pixiv.net/users/64216417) 在 Pixiv 上上传的一张美丽博丽灵梦，她真可爱，AI大人还是太伟大了。选曲是 [凋叶棕](https://www.rd-sounds.com/) 在专辑 **縁** 中的最后一首 **A Fantastic Story**，希望你喜欢~*
 
 {{<music auto="https://music.163.com/#/song?id=2703923237" loop="none">}}
+
+---
 
 时间过得好快，感觉什么都还没搞就 *又* 过去了一年诶！这个小博客也是跌跌撞撞来到了两周年~
 

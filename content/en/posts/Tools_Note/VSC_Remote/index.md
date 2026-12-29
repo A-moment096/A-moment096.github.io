@@ -25,6 +25,8 @@ comments: true
 
 {{<music auto="https://music.163.com/#/song?id=487379581" loop="none">}}
 
+---
+
 ## A Quick Introduction
 
 VS Code, a highly regarded editor, was first developed by Erich Gamma in 2011 and officially released on April 29, 2015[^2]. Built on the Electron framework (or in other words, a browser), this editor has now become an indispensable part of nearly every developer's toolkit. Beyond its sleek, modern interface, its open attitude (VS Code's core functionality is open source, with the open-source distribution known as *Code-OSS*) has also drawn the attention of many open-source enthusiasts. And its killer feature is undoubtedly its incredibly rich extension marketplace and ecosystem — all I can say is: magnificent. No further words needed. (Unfortunately, "magnificent" only to a point, because many extensions in the marketplace are proprietary Microsoft software — a bit of a shame.)

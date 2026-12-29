@@ -26,6 +26,8 @@ draft: false
 
 {{<music auto="https://music.163.com/#/album?id=86572348" loop="none">}}
 
+---
+
 ## Prologue: Why a Jump Host
 
 To make submitting jobs and doing Phase Field calculations easier, our group got a computing server — one management node + two compute nodes. Powerful! But the bad news: the group didn't have spare space to house the server, so it had to be hosted at another professor's place.

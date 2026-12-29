@@ -1,0 +1,74 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const base=process.env.TEST_URL||'http://127.0.0.1:4390';
+const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+fs.mkdirSync('.audit',{recursive:true});
+try{
+ for(const width of [1280,390]){
+ const p=await b.newPage({viewport:{width,height:850}});
+ p.setDefaultTimeout(5000);
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ let fail=true;
+ await p.route('**/*',r=>{
+  if(!r.request().url().startsWith(base))return r.abort();
+  if(fail&&r.request().url().endsWith('cauchy-stress-theorem.png.reading.webp'))return r.abort();
+  return r.continue();
+ });
+ await p.goto(base+'/zh/archives/');
+ const count=()=>p.locator('.archive a:visible').count();
+ const total=await count();
+ await p.click('[data-category-id$="/mathematics/"]');
+ assert.ok(await count()<total);
+ await p.click('.facets summary');
+ await p.click('[data-tag-id$="/stress/"]');
+ assert.ok(await p.isDisabled('[data-tag-id$="/docker/"]'));
+ assert.equal(await p.innerText('[data-tag-id$="/strain/"] small'),'1');
+ await p.click('[data-tag-id$="/strain/"]');
+ assert.equal(await count(),1);
+ await p.click('.facets summary');
+ await p.screenshot({path:'.audit/filtered'+width+'.jpg'});
+ await p.reload();await p.waitForSelector('#chosen-tags button');
+ assert.equal(await count(),1);
+ await p.click('[data-clear]');assert.equal(await count(),total);
+ assert.equal(await p.locator('[data-tag-id]:disabled').count(),0);
+ await p.screenshot({path:'.audit/archive'+width+'.jpg'});
+ await p.goto(base+'/zh/tags/stress/');
+ assert.equal(await count(),1);
+ await p.click('.archive a:visible');
+ await p.waitForSelector('.illustration');
+ const first=p.locator('.illustration').first();
+ await first.scrollIntoViewIfNeeded();
+ await p.waitForSelector('.picture-retry');fail=false;await p.click('.picture-retry');
+ await p.waitForFunction(()=>document.querySelector('.illustration img').currentSrc.endsWith('.reading.webp'));
+ await first.click();
+ await p.waitForFunction(()=>document.querySelector('.viewer img').currentSrc.endsWith('theorem.png'));
+ await p.screenshot({path:'.audit/lightbox'+width+'.jpg'});
+ const box=await p.locator('.viewer').boundingBox();
+ const x=box.x+box.width/2,y=box.y+box.height/2;
+ await p.mouse.move(x,y);await p.mouse.wheel(0,-600);
+ await p.waitForSelector('.magnified');
+ const transform=()=>p.locator('.viewer img').evaluate(i=>i.style.transform);
+ const before=await transform();
+ await p.mouse.down();await p.mouse.move(x+85,y+60,{steps:6});await p.mouse.up();
+ assert.notEqual(await transform(),before);
+ await p.click('[data-reset]');assert.equal(await p.innerText('[data-reset]'),'100%');
+ await p.click('[data-plus]');await p.click('#right');assert.equal(await p.innerText('[data-reset]'),'100%');
+ await p.keyboard.press('Escape');
+ await p.goto(base+'/zh/posts/math_note/calculus_notation/');
+ await p.evaluate(()=>{
+  for(let i=0;i<2;i++)document.dispatchEvent(new Event('astro:page-load'));
+ });
+ const links=p.locator('#TableOfContents a');
+ assert.equal(await links.count(),17);
+ assert.equal(await links.locator('.toc-number').count(),17);
+ if(width===390)await p.click('#outline-toggle');
+ await links.nth(1).click();
+ await p.waitForSelector('#TableOfContents a[aria-current] .toc-number',{state:'attached'});
+ await p.waitForFunction(()=>document.querySelector('#TableOfContents a[aria-current] .toc-number')?.textContent==='1.1');
+ assert.equal(await p.locator('#outline-toggle .toc-number').count(),1);
+ assert.deepEqual(errors,[]);console.log(width,'archive filters, retry, zoom, pan, reset, outline OK');
+ await p.close();
+ }
+}finally{await b.close()}

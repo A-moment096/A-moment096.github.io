@@ -28,6 +28,8 @@ mermaid: true
 
 {{<music auto= "https://music.163.com/#/song?id=22636608" loop="none">}}
 
+---
+
 ## Git，熟悉又陌生的名字 ……
 
 也许是所处环境的原因，我身边有很多人不知道 Git 是什么。他们都听过 *GitHub*，但很多却只知道上面有好多程序和程序员。虽然也没错，但是并不准确；而当我说我在用 *Git* 的时候，会有人把 *Git* 和 *GitHub* 混为一谈；很多人觉得 Git 很复杂，顺带觉得 GitHub 也很复杂……为此，我想分享一下我对 Git 和 GitHub 的理解，聊聊 Git 和 GitHub 都是什么。

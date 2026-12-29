@@ -27,6 +27,8 @@ draft: false
 
 *NetEase Music has this song now!~*
 
+---
+
 ## Prologue: I'm in a hurry, why is power drain so bad
 
 > Dear Laptop:

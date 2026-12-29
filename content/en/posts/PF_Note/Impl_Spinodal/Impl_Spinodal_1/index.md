@@ -22,6 +22,8 @@ math: true
 
 *Damned wyy requires a membership argh, but you can also listen directly on Bilibili: [Lain Theme Song - Duvet](https://www.bilibili.com/video/BV1bA4y1X7h4)*
 
+---
+
 ## Origins: Simulation and Programming Languages
 
 One sunny afternoon, everything was so pleasant, and dear group member [開源 lib(](https://ex-tasty.com/) shared his latest topic: making an oscilloscope in the browser (see: [Wireless Ranging System (Part 2) - AirTag's Physical Dominance and Bluetooth 6.0's Advance](https://ex-tasty.com/posts/013-wireless-ranging-2/))! He also suggested that I could interactively bring some things into the browser, into my blog.

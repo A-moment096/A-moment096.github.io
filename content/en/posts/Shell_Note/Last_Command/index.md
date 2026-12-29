@@ -24,6 +24,8 @@ comments: true
 
 {{< music auto="https://music.163.com/#/song?id=458231453" loop="none">}}
 
+---
+
 ## When Would You Use This?
 
 Sometimes we type out a long command with really annoying paths in it, and we wish there were some symbol that could automatically fill in certain arguments from the command. One of the most common examples: when I'm about to install some packages and occasionally forget to add `sudo` to run with admin privileges. At that point, copying the whole command again and adding `sudo` is way too slow, and pressing the up arrow then moving the cursor to the beginning to type `sudo` always feels exhausting -- the distance your hand travels just feels so far. Beyond that, sometimes after running a long command or set of arguments, I need to continue using those arguments for another command. If I use command history at that point, I'd have to position the cursor again, delete the useless parts, and then fill in the replacement. That is just way too slow.

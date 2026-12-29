@@ -1,0 +1,49 @@
+---
+import {Megaphone, Mail, Github, TvMinimalPlay, Rss} from 'lucide-astro';
+const {en,notices=false}=Astro.props;
+const email='amoment096@gmail.com';
+---
+<div class="contact" role="group" aria-label={en?'Contact':'联系方式'}>
+ <a href={'mailto:'+email}><Mail size={17}/>{email}</a>
+ <a aria-label="GitHub" title="GitHub" href="https://github.com/A-moment096" target="_blank" rel="noopener"><Github size={17}/><span>GitHub</span></a>
+ <a aria-label="Bilibili" title="Bilibili" href="https://space.bilibili.com/44789578" target="_blank" rel="noopener"><TvMinimalPlay size={17}/><span>Bilibili</span></a>
+ <a href={en?'/en/feed.xml':'/zh/feed.xml'} data-astro-reload title={en?'Subscribe via RSS':'RSS 订阅'}><Rss size={16}/>RSS</a>
+ {notices&&<button class="notice-history" aria-haspopup="dialog" aria-controls="notices" title={en?'Announcements':'历史公告'} aria-label={en?'Announcements':'历史公告'}><Megaphone size={16}/><span>{en?'Announcements':'公告'}</span></button>}
+</div>
+<style>
+.notice-history{margin-left:auto;gap:6px;color:var(--green)}
+@media(max-width:630px){.notice-history span{display:none}.notice-history{min-height:26px}}
+@media(max-width:355px){:global(.hero)+.contact:has(.notice-history){gap:5px;font-size:11px}}
+
+.contact,.contact a{display:flex;align-items:center}
+.contact{gap:12px 22px;flex-wrap:wrap;font-size:14px}
+.contact a{gap:7px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.contact a:first-child,.contact a:hover{color:var(--green)}
+.contact a:hover{text-decoration:underline;text-underline-offset:4px}
+:global(.hero)+.contact{padding:17px 4px;border-bottom:1px solid var(--rule)}
+:global(.hero)+.contact+:global(.grid){margin-top:26px}
+:global(.about){display:flex;align-items:center;gap:22px;margin:22px 0 30px}
+:global(.about) :global(img){margin:0;border:1px solid var(--rule)}
+@media(max-width:560px){
+ .contact{gap:10px 17px;font-size:13px}
+ :global(.hero)+.contact{justify-content:center}
+ :global(.about){gap:15px}
+ :global(.about) :global(img){width:70px}
+ :global(.about) .contact a:first-child{width:100%}
+}
+@media(max-width:470px){
+ .contact{gap:12px}
+ .contact a{gap:5px}
+ :global(.hero)+.contact a span,:global(footer) .contact a span{display:none}
+ :global(.hero)+.contact a,:global(footer) .contact a{min-height:30px}
+ :global(.hero)+.contact{padding:10px 0}
+}
+@media(max-width:405px){
+ :global(.hero)+.contact{gap:10px;font-size:12px}
+ .contact a{gap:4px}
+}
+@media(max-width:355px){
+ .contact,:global(.hero)+.contact{gap:7px;font-size:12px}
+ :global(.about) .contact a span{display:none}
+}
+</style>

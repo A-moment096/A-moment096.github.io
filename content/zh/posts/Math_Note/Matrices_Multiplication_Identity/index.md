@@ -25,6 +25,8 @@ comments: true
 
 {{<music auto="https://music.163.com/#/song?id=2703923237" loop="none">}}
 
+---
+
 ## 神奇的问题与错误的答案
 
 某天，美丽群友[ClovertaTheTrilobita](https://cloverta.top/)给我展示了他和 AI 的聊天截图：

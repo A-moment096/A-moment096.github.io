@@ -19,6 +19,8 @@ draft: false
 {{< music auto="https://music.163.com/#/song?id=2076684514" loop="none">}}
 
 
+---
+
 2025.06.06 Update: Thanks to [@which-is-my-way](https://github.com/which-is-my-way) for the correction — formula [16](#modify) now has the dot product with the unit normal vector added.
 
 

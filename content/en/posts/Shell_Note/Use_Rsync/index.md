@@ -25,6 +25,8 @@ comments: true
 
 {{< music auto="https://music.163.com/#/song?id=448119" loop="none">}}
 
+---
+
 ## Why Choose `rsync`?
 
 Sometimes we have multiple remote computers or servers, and we want to download files from them to our local machine. We usually have a few options: use some mature terminal emulators designed for SSH connections, like MobaXTerm; or we can use tools like `scp` or `sftp`, but their interfaces are a bit barebones -- especially `sftp`, where you constantly need to double-check whether you typed the filename correctly. And sometimes we only need to download the parts that differ, without re-downloading what we already have. This is where `rsync`, the *remote sync* tool, gets to shine.

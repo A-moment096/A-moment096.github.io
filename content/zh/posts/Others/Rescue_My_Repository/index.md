@@ -25,6 +25,8 @@ draft: false
 
 {{< music auto="https://music.163.com/#/song?id=28732491" loop="none">}}
 
+---
+
 ## 引子
 
 美妙而快乐的周五，应师兄的提议，我决定将自己用 AI 写出来的深度学习代码放在 Github 上的仓库里。Everything works great! 我的代码跑出来的结果看着海星，放在 Github 上和师兄们分享一下也挺好（就是不太能入米娜桑的法眼了，嘿嘿）。二话不说，先创建个 Git 仓库先，一会儿 Push 到远程就好了，Easy ~ 

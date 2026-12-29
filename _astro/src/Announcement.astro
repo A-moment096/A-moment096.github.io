@@ -1,0 +1,37 @@
+---
+import {Megaphone,X,ArrowUpRight} from 'lucide-astro';
+import {notices} from './announcements';
+const {en}=Astro.props;
+const entries=notices.map(n=>n[en?'en':'zh']);
+const latest=entries[0];
+---
+<aside class="announcement" data-announcement={notices[0].id} aria-label={en?'Announcement':'公告'}>
+ <Megaphone size={17}/>
+ <p><strong>{en?'Site update':'公告'}</strong>{latest.body} <a data-astro-reload href={latest.href}>{latest.link}<ArrowUpRight size={14}/></a></p>
+ <button aria-label={en?'Dismiss announcement':'关闭公告'}><X size={16}/></button>
+</aside>
+<dialog id="notices" aria-labelledby="notice-heading">
+ <div class="tool-row"><Megaphone size={19}/><strong id="notice-heading">{en?'Announcements':'历史公告'}</strong><button data-close aria-label={en?'Close':'关闭'}><X/></button></div>
+ <section>{entries.map(item=><article>
+  <h3>{item.title}</h3>
+  <p>{item.body}</p>
+  {item.href&&<a href={item.href} data-astro-reload>{item.link} <ArrowUpRight size={15}/></a>}
+ </article>)}</section>
+</dialog>
+<style>
+#notices article{padding:20px 0 4px}
+#notices article+article{border-top:1px solid var(--rule);margin-top:16px}
+#notices h3{font-size:20px}
+#notices p{margin:10px 0;color:var(--dim)}
+#notices a{color:var(--green);font-weight:600}
+
+.announcement{display:flex;align-items:center;gap:12px;margin-top:18px;border-radius:12px;padding:10px 16px;background:var(--tint);color:var(--green);font-size:14px}
+.announcement p{color:var(--ink)}
+.announcement strong{margin-right:14px;color:var(--green)}
+.announcement a{display:inline-flex;align-items:center;white-space:nowrap;color:var(--green);font-weight:600}
+.announcement a:hover{text-decoration:underline}
+.announcement button{margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%}
+.announcement button:hover{background:var(--paper)}
+.announcement~:global(.grid){margin-top:24px}
+@media(max-width:600px){.announcement{align-items:start;gap:8px;padding:12px;font-size:13px}.announcement>:global(svg){margin-top:3px}.announcement button{margin-top:-3px}}
+</style>

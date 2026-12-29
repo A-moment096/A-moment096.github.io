@@ -1,0 +1,24 @@
+---
+import {ChevronLeft,ChevronRight,X,Plus,Minus} from 'lucide-astro';
+const {en}=Astro.props;
+---
+<dialog id="lightbox" aria-label={en?'Image viewer':'图片查看器'}>
+ <div class="viewer">
+  <img alt=""/>
+  <div class="image-status" hidden>
+   <span role="status" aria-live="polite"></span>
+   <button type="button" hidden data-retry-image>{en?'Retry':'重试'}</button>
+  </div>
+ </div>
+ <div class="image-tools">
+  <div class="magnify">
+   <button id="left" aria-label={en?'Previous image':'上一幅'}><ChevronLeft/></button>
+   <button data-minus aria-label={en?'Zoom out':'缩小'}><Minus size={17}/></button>
+   <button data-reset title={en?'Reset zoom':'重置缩放'}>100%</button>
+   <button data-plus aria-label={en?'Zoom in':'放大'}><Plus size={17}/></button>
+   <button id="right" aria-label={en?'Next image':'下一幅'}><ChevronRight/></button>
+  </div>
+  <button data-close aria-label={en?'Close':'关闭'}><X size={19}/></button>
+ </div>
+ <div class="captions"><span></span><div></div></div>
+</dialog>

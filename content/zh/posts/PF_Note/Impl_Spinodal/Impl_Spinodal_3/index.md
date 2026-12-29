@@ -22,6 +22,8 @@ mermaid: true
 
 {{< music auto="https://music.163.com/#/song?id=2121980419" loop="none">}}
 
+---
+
 ## 从浏览器讲起
 
 这次我们把目光放在 JavaScript 和 TypeScript 这两门语言上，因为基础的调幅分解的模拟相信在前两期中已经聊得很多了。而要讲 JavaScript 和 TypeScript，就不得不提我们早已熟悉的互联网入口：浏览器。

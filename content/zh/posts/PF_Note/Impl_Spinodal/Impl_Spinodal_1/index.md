@@ -22,6 +22,8 @@ math: true
 
 *可恶的wyy怎么要会员呜呜呜，不过 B 站也可以直接听：[「玲音」主题曲 Duvet](https://www.bilibili.com/video/BV1bA4y1X7h4)*
 
+---
+
 ## 缘起：模拟与程序语言
 
 某个阳光明媚的下午，一切都是那么的惬意，亲爱的群友 [開源 lib（](https://ex-tasty.com/) 分享了他的最新选题：在浏览器中做个示波器（详见：[【無線測距系統/下】AirTag 的物理碾壓和藍牙 6.0 的發力](https://ex-tasty.com/posts/013-wireless-ranging-2/)）！而且他也建议我可以把一些东西交互式地搬上浏览器，搬进博客里。

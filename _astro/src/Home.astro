@@ -1,0 +1,62 @@
+---
+import Announcement from './Announcement.astro';
+import Contact from './Contact.astro';
+import Shell from './Shell.astro';
+import {posts,playlist,categories,coversFor,coverSource,terms} from './series';
+import {ArrowRight,ArrowUpRight,Shuffle,Clock3,Music2,ChevronRight,ChevronLeft,Headphones,Pause,BookOpen,Play} from 'lucide-astro';
+const {lang}=Astro.props, en=lang==='en',base='/'+lang+'/';
+const all=await posts(), list=all.filter(p=>p.lang===lang),tracks=playlist(all);
+const scenes=coversFor(list).map(([p])=>({
+ src:coverSource(p),href:p.path,title:p.title,position:p.heroPosition
+}));
+const tags=terms(list).filter(t=>t.path.includes('/tags/')).slice(0,10);
+
+---
+<Shell title="Home" {lang} section="Home">
+<section class="hero" data-scenes={JSON.stringify(scenes)} aria-label={en?'Cover slideshow':'头图轮播'}>
+ {scenes.length>0&&<a class="scene-link" href={scenes[0].href}>
+  <span class="scene-label"><span>{scenes[0].title}</span><ArrowUpRight size={15}/></span>
+ </a>}
+ <div class="intro">
+  <div class="eyebrow"><i></i> AMOMENT’S JOURNAL</div>
+  <h1>A Moment’s Rest</h1>
+  <div class="actions"><a class="pill" id="random" href={list[0].path}><Shuffle size={16}/>{en?'Random read':'随便读读'}</a>
+  <a href={base+'music/'}><Headphones size={18}/>{en?'Music library':'听听音乐'}</a></div>
+ </div>
+ <div class="slides" hidden={scenes.length<2}>
+  <button id="rotation" aria-label={en?'Pause slideshow':'暂停轮播'}><Pause size={15}/><Play size={15}/></button>
+  <button id="back" aria-label={en?'Previous slide':'上一张'}><ChevronLeft/></button>
+  <span id="slide">01</span><i></i>{String(scenes.length).padStart(2,'0')}
+  <button id="forward" aria-label={en?'Next slide':'下一张'}><ChevronRight/></button>
+ </div>
+</section>
+<Contact {en} notices/>
+<Announcement {en}/>
+<div class="grid">
+<section>
+ <div class="heading"><h2>{en?'Latest posts':'近期文章'}</h2><a href={base+'archives/'}>{en?'All posts':'全部文章'} <ArrowRight size={16}/></a></div>
+ <div class="filters">{['',...Object.keys(categories)].map((c,i)=><button class:list={{on:!i}} data-category={c}>{i?(en?c:categories[c]):en?'All':'全部'}</button>)}</div>
+ <div id="feed">{list.map((p,i)=><div class="post" data-cats={JSON.stringify(p.categories)} hidden={i>=7}>
+ <a class="thumb" href={p.path}><img src={p.art} alt={p.title} loading={i>1?'lazy':'eager'} style={{objectPosition:p.thumbPosition}}/></a>
+ <div><div class="meta"><span>{en?p.categories[0]:categories[p.categories[0]]}</span><time>{p.date.replaceAll('-','.')}</time></div>
+ <h3><a href={p.path}>{p.draft&&(en?"[Draft] ":"【草稿】")}{p.title}</a></h3><p>{p.description}</p>
+ <div class="meta"><Clock3 size={14}/>{p.article.minutes} {en?'min':'分钟'} {p.songs[0]&&<button data-track={p.songs[0].key}><Music2 size={14}/>{p.songs[0].title}</button>}</div></div>
+ </div>)}</div>
+ <button class="more" id="more">{en?'Load more':'加载更多'}</button>
+</section>
+<aside class="home-rail">
+<div class="heading"><h2>{en?'Listening':'随文听'}</h2><a href={base+'music/'}>{tracks.length} {en?'tracks':'首选曲'} <ArrowRight size={16}/></a></div>
+<div class="musicbox">
+ <a class="record" aria-label={en?"Music library":"音乐库"} href={base+'music/'}><span></span><img src={tracks[0].art} alt=""/></a>
+ <div class="track-scroll" role="group" aria-label={en?"All tracks":"全部选曲"}>
+ {tracks.map((s,i)=><button data-track={s.key}><em>{String(i+1).padStart(2,'0')}</em><div><strong>{s.title}</strong><small>{s.artist||s.refs[0].title}</small></div><Headphones size={17}/></button>)}
+ </div>
+</div>
+<section class="rail-tags">
+ <div class="heading"><h2>{en?'Popular tags':'常用标签'}</h2><a href={base+'tags/'}>{en?'All tags':'全部标签'} <ArrowRight size={16}/></a></div>
+ <div class="chips">{tags.map(t=><a href={base+'archives/?tag='+encodeURIComponent(t.path.split('/').at(-2))}>{t.title}<span>{t.entries.length}</span></a>)}</div>
+</section>
+<a class="more" href={base+'series/'}><BookOpen size={18}/>{en?'Explore series':'浏览文章系列'}<ArrowUpRight size={16}/></a>
+</aside>
+</div>
+</Shell>

@@ -1,0 +1,10 @@
+---
+import {MessagesSquare} from 'lucide-astro';
+const {entry,en}=Astro.props;
+---
+{entry?.comments&&<section class="discussion" data-config={JSON.stringify(entry.comments)}>
+<h2><MessagesSquare size={21}/>{en?'Comments':'评论'}</h2>
+<div class="giscus"></div>
+<p role="status"></p>
+<button class="pill" hidden data-retry-comments>{en?'Retry':'重新加载评论'}</button>
+</section>}

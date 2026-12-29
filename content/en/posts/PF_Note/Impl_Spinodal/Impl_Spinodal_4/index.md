@@ -23,6 +23,8 @@ math: true
 
 {{< music auto="https://music.163.com/#/song?id=2623131352" loop="none">}}
 
+---
+
 ## An Ancient Legend...
 
 To some extent, the C language has become synonymous with traditional programming: complex and enormous codebases, sprawling dependencies, powerful memory control capabilities, and C language gods in every corner... One must admit, even if the C language is not the oldest high-level programming language, it is certainly the most well-known among traditional programming languages. So, why is it so famous? This inevitably brings us to the operating systems of modern computers.

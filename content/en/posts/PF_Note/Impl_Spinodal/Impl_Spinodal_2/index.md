@@ -20,6 +20,8 @@ math: true
 
 {{< music auto="https://music.163.com/#/song?id=2070352215" loop="none">}}
 
+---
+
 ## Phase Field Method and Python
 
 When it comes to scientific computing, I believe the vast majority of people will immediately think of Python, and indeed that is the case. Let's briefly introduce this language once again here.

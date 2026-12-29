@@ -26,6 +26,8 @@ comments: true
 
 {{<music auto="https://y.qq.com/yqq/song/000NZt2P0PPeoR" loop="none">}}
 
+---
+
 ## Functions in My Impression
 
 In my impression, functions should actually be quite common. There was this thing back in middle school.

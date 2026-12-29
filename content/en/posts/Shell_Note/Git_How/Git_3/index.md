@@ -27,6 +27,8 @@ mermaid: true
 
 {{<music auto="https://music.163.com/#/song?id=455026" loop="none">}}
 
+---
+
 ## So, What Exactly Is Git's Remote?
 
 We've mentioned before that Git uses *remotes* to enable collaboration with others. We've even already covered a few commands for interacting with remotes. But how exactly does Git implement this functionality? What are its characteristics? What do we need to watch out for when collaborating on development with others? Let's go through it step by step. First, let's systematically cover what a *remote* really is.

@@ -14,7 +14,7 @@ title: 机器学习用 Ubuntu WSL 配置记录
 description: 怎么快速配置一个能用的 Ubuntu WSL（以及几个包）
 date: 2025-11-29T14:28:17+08:00
 image: /images/ピンクの夢.png
-imagePosition: top
+imageObjectPosition: "center 0%"
 math: true
 hidden: false
 comments: true
@@ -28,6 +28,8 @@ comments: true
 
 {{<music auto="https://music.163.com/#/song?id=2053344485" loop="none">}}
 
+
+---
 
 ## 前情提要
 

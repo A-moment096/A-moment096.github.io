@@ -26,6 +26,8 @@ comments: true
 
 {{<music auto="https://y.qq.com/yqq/song/000NZt2P0PPeoR" loop="none">}}
 
+---
+
 ## 印象中的函数
 
 印象之中，函数其实应该是相当常见的。初中的时候就有这么个东西了。

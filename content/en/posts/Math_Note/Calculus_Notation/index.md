@@ -24,6 +24,8 @@ comments: true
 
 {{<music auto="https://music.163.com/#/song?id=2603846010" loop="none">}}
 
+---
+
 $$
 \gdef\d{\space\mathrm{d}}
 \gdef\p{\partial}
@@ -189,7 +191,7 @@ As a mathematician who co-founded calculus with Leibniz, Newton's notation seems
 
 However, due to Newton's nearly foundational status in the field of modern physics, this notation is still widely used in physics and related fields. People today continue the meaning Newton envisioned when he introduced this notation: differentiation with respect to time (i.e., what Newton called *fluxions* when he invented calculus). One dot is the first derivative with respect to time, two dots the second derivative. Since physics doesn't often encounter higher-order time derivatives, this notation still seems quite decent.
 
-For example, in the calculus of variations commonly used in physics, specifically in the Euler-Lagrange equation, there is a somewhat peculiar practice, namely taking the derivative of a variable's derivative. For specifics, you can also refer to previously written content on the [introduction to the Euler-Lagrange equation](/posts/PF_Tutorial/pf_tutorial_1/index.md#euler-lagrange-方程) or this [article on the calculus of variations](Functional_Derivative/index.md). For instance, consider a mechanical system whose state can be determined by the positions of the particles in the system and their velocities. We can then write its Lagrangian:
+For example, in the calculus of variations commonly used in physics, specifically in the Euler-Lagrange equation, there is a somewhat peculiar practice, namely taking the derivative of a variable's derivative. For specifics, you can also refer to previously written content on the [introduction to the Euler-Lagrange equation](/en/posts/pf_tutorial/pf_tutorial_1/#the-eulerlagrange-equation) or this [article on the calculus of variations](Functional_Derivative/index.md). For instance, consider a mechanical system whose state can be determined by the positions of the particles in the system and their velocities. We can then write its Lagrangian:
 
 $$
 L = L(q,v,t),

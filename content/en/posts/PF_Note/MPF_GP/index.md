@@ -18,6 +18,8 @@ math: true
 
 {{< music auto="https://music.163.com/#/song?id=1334077117" loop="none">}}
 
+---
+
 ## Introduction
 
 The discontinuous precipitation simulation I am currently working on uses these two evolution equations. I had never carefully thought about where these two evolution equations actually come from, or why they are suitable for this system, which left me with no idea where to start when I wanted to modify them somewhat. Here I will record the derivation methods, strengths and weaknesses of these two equations, as well as some of my personal thoughts.

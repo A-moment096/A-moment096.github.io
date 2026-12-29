@@ -20,6 +20,8 @@ math: true
 
 {{< music auto="https://music.163.com/#/song?id=2070352215" loop="none">}}
 
+---
+
 ## 相场法与 Python
 
 说到科学计算，相信绝大多数人都会第一时间想到 Python 这门语言，而事实也的确如此。我们这里依旧简单介绍一下这个语言。

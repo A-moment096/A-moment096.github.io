@@ -1,0 +1,37 @@
+---
+import {playerText} from "./player-text";
+import {ChevronsDown,Music2,Play,Pause,SkipBack,SkipForward,Volume2,VolumeX,ListMusic,ExternalLink,X,Repeat,Shuffle,Repeat1,Headphones} from 'lucide-astro';
+const {tracks,lang}=Astro.props;
+const t=playerText(lang);
+---
+<div id="player" transition:persist="global-audio" data-list={JSON.stringify(tracks)}>
+<audio preload="metadata"></audio>
+<div id="online" hidden></div>
+<button id="mini" aria-controls="controls" aria-expanded="false" aria-label={t.expand}>
+ <img alt="" src={tracks[0].art}/><span><Music2/></span>
+</button>
+<div class="dock wrap" id="controls">
+<button id="fold" title={t.fold} aria-label={t.fold}><ChevronsDown/></button>
+<button class="now" data-queue title={t.queue}><img alt="" src={tracks[0].art}/><span><strong id="track">{tracks[0].title}</strong><small id="artist">{tracks[0].artist}</small></span></button>
+<div class="transport">
+ <button id="prev" aria-label={t.prev}><SkipBack/></button>
+ <button id="toggle" aria-label={t.play}><Play/><Pause/></button>
+ <button id="next" aria-label={t.next}><SkipForward/></button>
+</div>
+<div class="seek"><time id="at">0:00</time><input type="range" min="0" max="1000" value="0" id="seek" aria-label={t.seek}/><time id="duration">–:––</time></div>
+<div class="end">
+ <button id="mode" title={t.loop} aria-label={t.mode}><Repeat/><Shuffle/><Repeat1/></button>
+ <button id="mute" aria-label={t.mute}><Volume2/><VolumeX/></button>
+ <input type="range" id="volume" min="0" max="100" value="70" aria-label={t.volume}/>
+ <button data-queue title={t.queue} aria-label={t.queue}><ListMusic/><small id="count">{tracks.length}</small></button>
+</div>
+<div id="lyric-line" dir="auto"></div>
+</div>
+<dialog id="queue">
+ <div class="tool-row"><Headphones/> <strong>{t.queue}</strong><button data-close aria-label={t.close}><X/></button></div>
+ <p id="notice" role="status"></p>
+ <div class="source"><a id="external" target="_blank" rel="noopener"><span>{t.external}</span> <ExternalLink size={14}/></a></div>
+ <a id="origin"></a>
+ <section id="items"></section>
+</dialog>
+</div>

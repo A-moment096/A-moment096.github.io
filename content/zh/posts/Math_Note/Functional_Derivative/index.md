@@ -19,6 +19,8 @@ draft: false
 {{< music auto="https://music.163.com/#/song?id=2076684514" loop="none">}}
 
 
+---
+
 2025.06.06 更新：感谢[@which-is-my-way](https://github.com/which-is-my-way)指正，公式 [16](#modify) 补上点乘单位法向量
 
 

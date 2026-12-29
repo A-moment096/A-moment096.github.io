@@ -12,7 +12,7 @@ title: One Year of the Blog!
 description: Hehe, blog, hehe
 date: 2025-09-22T15:51:11+08:00
 image: /images/bouquet.png
-imagePosition: top
+imageObjectPosition: "center 0%"
 math: true
 comments: true
 ---
@@ -20,6 +20,8 @@ comments: true
 *The header image is from [bouquet](https://www.pixiv.net/artworks/68232005) by [アシマ](https://www.pixiv.net/users/2642047). The track is an insert song from a certain game, **玉響時間 (Tamayura Time)** — it's just incredibly pleasant, the kind that relaxes your entire body. Really wonderful, I hope you like it too.*
 
 {{<music auto="https://music.163.com/#/song?id=1499310887" loop="none">}}
+
+---
 
 I've decided to make September 22nd my blog's birthday.
 

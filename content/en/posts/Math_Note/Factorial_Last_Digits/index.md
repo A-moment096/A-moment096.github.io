@@ -25,6 +25,8 @@ comments: true
 
 {{<music auto="https://music.163.com/#/song?id=715690" loop="none">}}
 
+---
+
 ## Problem Introduction
 
 If you don't want to click that link, the problem is actually just one line: find the first nonzero digit of 2025! counting from right to left. This counts as a math olympiad problem, and also an exercise at the end of a chapter in a certain book (*Concrete Mathematics*).

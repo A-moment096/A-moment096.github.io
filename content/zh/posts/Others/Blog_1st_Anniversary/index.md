@@ -12,7 +12,7 @@ title: 博客一周年啦！
 description: 嘿嘿，博客，嘿嘿
 date: 2025-09-22T15:51:11+08:00
 image: /images/bouquet.png
-imagePosition: top
+imageObjectPosition: "center 0%"
 math: true
 comments: true
 ---
@@ -20,6 +20,8 @@ comments: true
 *头图取自 [アシマ](https://www.pixiv.net/users/2642047) 所绘的 [bouquet](https://www.pixiv.net/artworks/68232005)，选曲为某游戏插曲 **玉響時間**，总之就是非常好听，能让整个人身体都松下来的一首，非常好，希望你也喜欢。*
 
 {{<music auto="https://music.163.com/#/song?id=1499310887" loop="none">}}
+
+---
 
 我决定将 9 月 22 日作为我博客的生日。
 

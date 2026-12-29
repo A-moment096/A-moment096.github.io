@@ -1,0 +1,66 @@
+@import './player.css';
+.page{margin:35px auto 70px;max-width:1050px}
+.back{width:fit-content;margin-bottom:28px}
+.page h1{font-size:clamp(28px,4vw,45px);margin:12px 0}
+.page h2{margin:32px 0 14px}
+.page .sub{color:var(--dim);font-size:18px}
+.reading{grid-template-columns:minmax(0,1fr) 225px;margin-top:0}
+.reading aside{position:sticky;top:20px;max-height:calc(100vh - 130px);overflow:auto;align-self:start;font-size:14px;color:var(--dim)}
+.reading aside a{display:block;padding:4px 0}
+.reading aside ol,.reading aside ul{padding-left:19px;margin:4px 0}
+details{border-top:1px solid var(--rule);padding:16px 0}
+summary{font-weight:600;color:var(--ink);cursor:pointer;margin-bottom:8px}
+.listen{background:var(--tint);color:var(--green);border-radius:12px;padding:10px 16px;margin-top:15px;text-align:left}
+.cover{display:block;height:auto;border-radius:18px;margin:26px 0 6px}
+.body{line-height:1.95;font-size:17px;overflow-wrap:anywhere}
+.body p{margin:1.1em 0}.body h3{margin-top:1.6em}
+.body a,.neighbors a,.about a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.body img,.body video,.body canvas,.body iframe,.body svg:not(.katex *){max-width:100%}
+.body img,.body canvas{height:auto}
+.body figure{margin:22px auto;text-align:center}
+.body figcaption{font-size:14px;color:var(--dim)}
+.body table,.body pre,.body .katex-display,.body .react-island,.body .mermaid{display:block;overflow:auto;max-width:100%}
+.body td,.body th{padding:8px;border:1px solid var(--rule)}
+.body blockquote{margin:22px 0;border-left:3px solid var(--green);padding:1px 22px;background:var(--tint);border-radius:0 10px 10px 0}
+.neighbors{gap:20px;padding-top:30px;border-top:1px solid var(--rule);margin-top:34px}
+.archive a,.series a{display:flex;border-bottom:1px solid var(--rule);padding:14px 0;gap:22px;align-items:center}
+.archive time,.songs time{color:var(--dim);font-size:14px;flex:none}
+.archive a{font-size:18px}.series{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:30px}
+.series img{height:178px;border-radius:15px;object-position:center 30%}
+.series a{justify-content:space-between}
+.summary{margin:22px 0;color:var(--dim);gap:14px}
+.songs>div{display:grid;grid-template-columns:1.5fr 1fr 95px 25px;gap:20px;align-items:center}
+.songs>div>a{font-size:14px;color:var(--dim)}
+.songs>div>a:hover{color:var(--green)}
+.friend{display:inline-block;margin:7px 22px 7px 0}
+.about img{border-radius:50%}
+.page-cover{display:block;width:100%;cursor:zoom-in}
+.page-cover .cover{display:block;margin:20px 0}
+@media(max-width:950px){
+ .grid{grid-template-columns:minmax(0,1fr) 260px;gap:4%}
+ .post{gap:16px}.post h3{font-size:19px}
+ .thumb{aspect-ratio:1.18}
+ .top nav{gap:21px}.tools{gap:9px}
+ .reading{display:flex;flex-direction:column}
+ .reading aside{position:static;max-height:none;width:100%;margin-top:32px}
+}
+@media(max-width:760px){
+ .wrap{width:92%}.top{height:70px}.brand{font-size:21px;gap:8px}.brand img{width:35px;height:35px}
+ #menu{display:flex}.top nav{display:none}.top nav.open{display:flex;position:absolute;top:64px;left:0;right:0;border-radius:12px;justify-content:space-evenly;padding:10px 5px;background:var(--paper);box-shadow:0 12px 20px #1112;gap:4px}
+ .grid,.series{display:block;margin-top:26px}.grid aside,.series section{margin-top:36px}
+ .hero{border-radius:17px}
+ .intro{padding:32px 21px 76px}.hero h1{font-size:clamp(33px,8.8vw,48px);letter-spacing:-.04em}
+ .eyebrow{font-size:9px}.slides{bottom:15px;right:15px}
+ .actions{gap:16px;margin-top:23px}.actions a{font-size:13px}.pill{padding:8px 14px}
+ .filters{gap:3px;margin:15px 0 2px}.filters button{padding:4px 11px;font-size:13px}
+ .post{grid-template-columns:31% minmax(0,1fr);gap:14px;padding:18px 0}
+ .post h3{font-size:17px;line-height:1.4}.post p{font-size:13px;margin-bottom:6px;-webkit-line-clamp:1}
+ .meta{font-size:11px;gap:4px}.meta button{margin-left:4px;font-size:11px;gap:3px}
+ h2{font-size:22px}.heading a{font-size:13px}
+ .thumb{aspect-ratio:1;border-radius:11px}.page{margin-top:15px}
+ .songs>div{grid-template-columns:minmax(0,1fr) 24px;gap:0;padding:6px 0}
+ .songs>div>a:first-of-type{grid-row:2;grid-column:1;padding-left:91px;font-size:12px}.songs time{display:none}
+ .songs img{width:42px;height:42px}.summary{font-size:13px}
+ footer{gap:11px;font-size:11px}.body{font-size:16px}.body figure{margin:18px 0}
+}
+@media(max-width:360px){.tools{gap:4px}.filters button{padding:4px 9px}.brand{font-size:18px}.intro{padding-inline:14px}}

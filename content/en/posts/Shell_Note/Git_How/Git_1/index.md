@@ -28,6 +28,8 @@ mermaid: true
 
 {{<music auto= "https://music.163.com/#/song?id=22636608" loop="none">}}
 
+---
+
 ## Git, a Name Both Familiar and Strange...
 
 Maybe it's just the environment I'm in, but a lot of people around me don't know what Git is. They've all heard of *GitHub*, but most only know that there are a ton of programs and programmers on it. That's not exactly wrong, but it's not quite accurate either; and when I say I use *Git*, some people conflate *Git* with *GitHub*; many think Git is very complicated, and by extension think GitHub is also very complicated... So, I'd like to share my understanding of Git and GitHub, and talk about what both Git and GitHub actually are.

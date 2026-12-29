@@ -26,6 +26,8 @@ draft: false
 
 {{< music auto="https://music.163.com/#/song?id=26537200" loop="none">}}
 
+---
+
 ## A Brief Introduction to `vector`
 
 `vector` is a container template class provided by the C++ Standard Library. I won't go into detailed explanations of what containers, templates, or classes are here. Let's cut straight to the point: `vector` is essentially a better array. "Class" means it comes with some convenient built-in functions called "methods"; "template" means it needs to accept a type as a parameter to become a complete type, just as an array must specify what kind of things it holds. Finally, "container" means it is a specially optimized template class that shares certain methods and members with other containers, and there is a common set of algorithms that can be applied to them.

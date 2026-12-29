@@ -25,6 +25,8 @@ draft: false
 
 {{< music auto="https://music.163.com/#/song?id=28732491" loop="none">}}
 
+---
+
 ## Prologue
 
 A wonderful and joyful Friday — at my senior lab mate's suggestion, I decided to put the deep learning code I'd written with AI onto a GitHub repository. Everything works great! The results from my code looked decent, and sharing them on GitHub with the lab mates seemed nice enough (just probably not up to everyone's standards, hehe). Without further ado, create a Git repo first, push to remote later — easy~

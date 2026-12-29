@@ -27,6 +27,8 @@ mermaid: true
 
 {{<music auto="https://music.163.com/#/song?id=785695" loop="none">}}
 
+---
+
 ## Branches -- Those Kind of Branches?
 
 We already covered Git's daily workflow under a single branch in the last section. Notably, we said "single branch," which naturally implies that Git supports -- and encourages -- the use of multiple branches. So what is a branch, exactly?
